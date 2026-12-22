@@ -1,0 +1,39 @@
+
+stock_prices = {
+    "apple": 180,
+    "amazon": 150,
+    "google": 140,
+    "tesla": 200,
+    "microsoft": 350
+}
+
+total_investment = 0
+
+print("Welcome to Stock Portfolio Tracker!")
+print("\nAvailable Stocks:")
+
+for stock in stock_prices:
+    print(stock.capitalize(), "- $", stock_prices[stock])
+
+num_stocks = int(input("\nHow many different stocks do you own? "))
+
+for i in range(num_stocks):
+
+    stock_name = input("\nEnter stock name: ").lower()
+    
+    if stock_name in stock_prices:
+
+        quantity = int(input("Enter quantity: "))
+
+        investment = stock_prices[stock_name] * quantity
+
+        total_investment += investment
+
+        print("Investment in", stock_name.capitalize(), ":", investment)
+
+    else:
+        print("Stock not available!")
+
+print("\n-----------------------------")
+print("Total Investment: $", total_investment)
+print("-----------------------------")
