@@ -10,6 +10,7 @@ stock_prices = {
 total_investment = 0
 
 print("Welcome to Stock Portfolio Tracker!")
+
 print("\nAvailable Stocks:")
 
 for stock in stock_prices:
@@ -17,23 +18,32 @@ for stock in stock_prices:
 
 num_stocks = int(input("\nHow many different stocks do you own? "))
 
-for i in range(num_stocks):
+if num_stocks <= 0:
+    print("Please enter a valid number of stocks.")
 
-    stock_name = input("\nEnter stock name: ").lower()
-    
-    if stock_name in stock_prices:
+else:
 
-        quantity = int(input("Enter quantity: "))
+    for i in range(num_stocks):
 
-        investment = stock_prices[stock_name] * quantity
+        stock_name = input("\nEnter stock name: ").lower().strip()
 
-        total_investment += investment
+        if stock_name in stock_prices:
 
-        print("Investment in", stock_name.capitalize(), ":", investment)
+            quantity = int(input("Enter quantity: "))
 
-    else:
-        print("Stock not available!")
+            if quantity <= 0:
+                print("Please enter a valid quantity.")
+                continue
 
-print("\n-----------------------------")
-print("Total Investment: $", total_investment)
-print("-----------------------------")
+            investment = stock_prices[stock_name] * quantity
+
+            total_investment += investment
+
+            print("Investment in", stock_name.capitalize(), ":", investment)
+
+        else:
+            print("Stock not available!")
+
+    print("\n-----------------------------")
+    print("Total Investment: $", total_investment)
+    print("-----------------------------")
